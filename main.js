@@ -209,7 +209,7 @@
           const a = nodes[i], b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < LINK) {
-            ctx.strokeStyle = `rgba(61,139,255,${(1 - d / LINK) * 0.22})`;
+            ctx.strokeStyle = `rgba(162,89,255,${(1 - d / LINK) * 0.22})`;
             ctx.lineWidth = DPR * 0.8;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             if (Math.random() < 0.0008 && packets.length < 14) packets.push({ a, b, t: 0 });
@@ -218,14 +218,14 @@
       }
       for (const n of nodes) {
         const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < 120 * DPR;
-        ctx.fillStyle = n.sec ? "rgba(200,255,46,.8)" : "rgba(61,139,255,.8)";
+        ctx.fillStyle = n.sec ? "rgba(255,107,107,.8)" : "rgba(162,89,255,.8)";
         ctx.beginPath(); ctx.arc(n.x, n.y, (near ? 3 : 1.6) * DPR, 0, Math.PI * 2); ctx.fill();
       }
       packets = packets.filter((p) => {
         p.t += 0.012;
         const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
-        ctx.fillStyle = "rgba(200,255,46,.95)";
-        ctx.shadowColor = "#c8ff2e"; ctx.shadowBlur = 8 * DPR;
+        ctx.fillStyle = "rgba(255,107,107,.95)";
+        ctx.shadowColor = "#ff6b6b"; ctx.shadowBlur = 8 * DPR;
         ctx.fillRect(x - 2 * DPR, y - 2 * DPR, 4 * DPR, 4 * DPR);
         ctx.shadowBlur = 0;
         return p.t < 1;
