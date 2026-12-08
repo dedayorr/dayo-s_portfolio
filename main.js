@@ -166,7 +166,7 @@
 
   /* ---------- Card glow + tilt ---------- */
   if (!reduce && matchMedia("(hover: hover)").matches) {
-    $$(".project").forEach((card) => {
+    $$(".project:not(.feature)").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const r = card.getBoundingClientRect();
         const x = e.clientX - r.left, y = e.clientY - r.top;
@@ -233,6 +233,19 @@
       requestAnimationFrame(draw);
     };
     draw();
+  }
+
+  /* ---------- Screenshot lightbox ---------- */
+  const lb = $("#lightbox");
+  if (lb && lb.showModal) {
+    const lbImg = $("img", lb);
+    $$("[data-full]").forEach((btn) => btn.addEventListener("click", () => {
+      lbImg.src = btn.dataset.full;
+      lbImg.alt = btn.querySelector("img")?.alt || "";
+      lb.showModal();
+    }));
+    $(".lb-close", lb).addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
   }
 
   runBoot();

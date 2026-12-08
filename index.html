@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elijah Adeyeye — Frontend Developer &amp; Cybersecurity Analyst</title>
-  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills, an experience timeline, projects and security labs, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
+  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, a featured Wazuh SIEM lab with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
   <meta name="description" content="Portfolio of Elijah Adedayo Adeyeye: frontend developer (React, Next.js, TypeScript) and cybersecurity analyst (SOC, vulnerability management, penetration testing) based in Lagos, Nigeria." />
   <meta property="og:title" content="Elijah Adeyeye — Frontend Developer & Cybersecurity Analyst" />
   <meta property="og:description" content="I build secure, fast interfaces and defend the systems behind them." />
@@ -306,11 +306,89 @@
 
       <div class="filter mono" role="group" aria-label="Filter work">
         <button class="active" data-filter="all">all</button>
-        <button data-filter="dev">frontend</button>
         <button data-filter="sec">security</button>
+        <button data-filter="dev">frontend</button>
       </div>
 
       <div class="work-grid">
+        <!-- Featured security lab: Wazuh setup -->
+        <article class="project sec feature reveal" data-type="sec">
+          <div class="f-media">
+            <button class="f-main" data-full="assets/work/wazuh-agent.webp" aria-label="Enlarge: agent active in Wazuh">
+              <img src="assets/work/wazuh-agent.webp" alt="Wazuh Endpoints view showing agent 007 on Ubuntu 16.04 as active" loading="lazy" width="1400" height="813" />
+            </button>
+            <div class="f-thumbs">
+              <button data-full="assets/work/wazuh-install.webp" aria-label="Enlarge: installation finished"><img src="assets/work/wazuh-install.webp" alt="Terminal output of the Wazuh installation assistant finishing (password redacted)" loading="lazy" width="902" height="560" /><span class="mono">01 · install</span></button>
+              <button data-full="assets/work/wazuh-dashboard.webp" aria-label="Enlarge: dashboard on first launch"><img src="assets/work/wazuh-dashboard.webp" alt="Wazuh dashboard on first launch, prompting to deploy a new agent" loading="lazy" width="1400" height="813" /><span class="mono">02 · dashboard</span></button>
+              <button data-full="assets/work/wazuh-agent.webp" aria-label="Enlarge: agent active"><img src="assets/work/wazuh-agent.webp" alt="Agent 007 active in Wazuh" loading="lazy" width="1400" height="813" /><span class="mono">03 · agent live</span></button>
+            </div>
+          </div>
+          <div class="f-body">
+            <div class="p-top"><span class="p-id mono">LAB-01 · FEATURED</span><span class="p-kind mono">security</span></div>
+            <h3>Building My Wazuh SIEM Lab from Scratch</h3>
+            <p class="p-sub">Wazuh 4.14 all-in-one on Kali · agent on Ubuntu · virtual machines</p>
+            <p>The foundation for every other lab here: I stood up my own Wazuh server, indexer and dashboard, then enrolled my first monitored endpoint.</p>
+            <ol class="steps">
+              <li>
+                <h4>Install the Wazuh server</h4>
+                <p>Downloaded and ran the installation assistant:</p>
+                <pre class="mono"><code>curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh &amp;&amp; sudo bash ./wazuh-install.sh -a</code></pre>
+                <p class="trouble mono"><b>troubleshooting</b> It failed twice: first for lack of disk space (freed up storage), then because of a bad internet connection. The third run completed and generated the admin credentials.</p>
+              </li>
+              <li>
+                <h4>Deploy an agent on Ubuntu</h4>
+                <p>Used <em>Deploy new agent</em> in the dashboard, then ran the generated command on the Ubuntu machine:</p>
+                <pre class="mono"><code>wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.14.7-1_amd64.deb &amp;&amp; sudo WAZUH_MANAGER='192.168.64.8' WAZUH_AGENT_NAME='007' dpkg -i ./wazuh-agent_4.14.7-1_amd64.deb</code></pre>
+              </li>
+              <li>
+                <h4>Start the agent</h4>
+                <pre class="mono"><code>sudo systemctl daemon-reload
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent</code></pre>
+                <p>Agent <b class="t-sec">007</b> (Ubuntu 16.04.3) checked in and showed as <b class="t-sec">active</b> on the dashboard.</p>
+              </li>
+            </ol>
+            <ul class="p-tags mono"><li>Wazuh</li><li>Kali Linux</li><li>Ubuntu</li><li>SIEM</li><li>Agent deployment</li></ul>
+          </div>
+        </article>
+
+        <!-- Security labs (from TS Academy work) -->
+        <article class="project sec reveal" data-type="sec">
+          <div class="p-top"><span class="p-id mono">LAB-02</span><span class="p-kind mono">security</span></div>
+          <h3>SIEM with Automated Response</h3>
+          <p class="p-sub">Wazuh · file integrity · VirusTotal</p>
+          <p>Configured Wazuh for log collection and file integrity monitoring, then wired in VirusTotal so malicious files are detected and removed automatically.</p>
+          <ul class="p-tags mono"><li>Wazuh</li><li>VirusTotal API</li><li>Active response</li></ul>
+          <span class="p-link muted">write-up coming soon</span>
+        </article>
+
+        <article class="project sec reveal" data-type="sec">
+          <div class="p-top"><span class="p-id mono">LAB-03</span><span class="p-kind mono">security</span></div>
+          <h3>Network Intrusion Detection</h3>
+          <p class="p-sub">Suricata on Ubuntu</p>
+          <p>Deployed Suricata IDS to watch network traffic and raise real-time alerts, validated with Wireshark packet analysis.</p>
+          <ul class="p-tags mono"><li>Suricata</li><li>Wireshark</li><li>Ubuntu</li></ul>
+          <span class="p-link muted">write-up coming soon</span>
+        </article>
+
+        <article class="project sec reveal" data-type="sec">
+          <div class="p-top"><span class="p-id mono">LAB-04</span><span class="p-kind mono">security</span></div>
+          <h3>Vulnerability Assessment</h3>
+          <p class="p-sub">Nmap discovery · Nessus scanning</p>
+          <p>Mapped hosts and services with Nmap, scanned for vulnerabilities with Nessus, and reviewed findings against the CIA Triad and Least Privilege.</p>
+          <ul class="p-tags mono"><li>Nmap</li><li>Nessus</li><li>Kali Linux</li></ul>
+          <span class="p-link muted">write-up coming soon</span>
+        </article>
+
+        <article class="project sec reveal" data-type="sec">
+          <div class="p-top"><span class="p-id mono">LAB-05</span><span class="p-kind mono">security</span></div>
+          <h3>LAN Design &amp; Configuration</h3>
+          <p class="p-sub">Cisco Packet Tracer</p>
+          <p>Designed and configured a small local area network, applying OSI, TCP/UDP, DNS and NAT fundamentals.</p>
+          <ul class="p-tags mono"><li>Cisco Packet Tracer</li><li>Networking</li></ul>
+          <span class="p-link muted">write-up coming soon</span>
+        </article>
+
         <!-- Frontend projects (order set by Dayo) -->
         <article class="project dev reveal" data-type="dev">
           <div class="p-shot"><div class="p-bar"><i></i><i></i><i></i><span class="mono">sotabrealestate.com</span></div><div class="p-img"><img src="assets/work/sotab.webp" alt="Screenshot of the Sotab Real Estate website" loading="lazy" width="1200" height="600" /></div></div>
@@ -396,42 +474,6 @@
           </div>
         </article>
 
-        <!-- Security labs (from TS Academy work) -->
-        <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-01</span><span class="p-kind mono">security</span></div>
-          <h3>SIEM with Automated Response</h3>
-          <p class="p-sub">Wazuh · file integrity · VirusTotal</p>
-          <p>Configured Wazuh for log collection and file integrity monitoring, then wired in VirusTotal so malicious files are detected and removed automatically.</p>
-          <ul class="p-tags mono"><li>Wazuh</li><li>VirusTotal API</li><li>Active response</li></ul>
-          <span class="p-link muted">write-up coming soon</span>
-        </article>
-
-        <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-02</span><span class="p-kind mono">security</span></div>
-          <h3>Network Intrusion Detection</h3>
-          <p class="p-sub">Suricata on Ubuntu</p>
-          <p>Deployed Suricata IDS to watch network traffic and raise real-time alerts, validated with Wireshark packet analysis.</p>
-          <ul class="p-tags mono"><li>Suricata</li><li>Wireshark</li><li>Ubuntu</li></ul>
-          <span class="p-link muted">write-up coming soon</span>
-        </article>
-
-        <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-03</span><span class="p-kind mono">security</span></div>
-          <h3>Vulnerability Assessment</h3>
-          <p class="p-sub">Nmap discovery · Nessus scanning</p>
-          <p>Mapped hosts and services with Nmap, scanned for vulnerabilities with Nessus, and reviewed findings against the CIA Triad and Least Privilege.</p>
-          <ul class="p-tags mono"><li>Nmap</li><li>Nessus</li><li>Kali Linux</li></ul>
-          <span class="p-link muted">write-up coming soon</span>
-        </article>
-
-        <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-04</span><span class="p-kind mono">security</span></div>
-          <h3>LAN Design &amp; Configuration</h3>
-          <p class="p-sub">Cisco Packet Tracer</p>
-          <p>Designed and configured a small local area network, applying OSI, TCP/UDP, DNS and NAT fundamentals.</p>
-          <ul class="p-tags mono"><li>Cisco Packet Tracer</li><li>Networking</li></ul>
-          <span class="p-link muted">write-up coming soon</span>
-        </article>
       </div>
     </section>
 
@@ -463,6 +505,11 @@
       </div>
     </section>
   </main>
+
+  <dialog id="lightbox" aria-label="Screenshot">
+    <button class="lb-close mono" aria-label="Close">close ✕</button>
+    <img alt="" />
+  </dialog>
 
   <footer class="footer mono">
     <span>© <span id="year"></span> Elijah Adedayo Adeyeye</span>
