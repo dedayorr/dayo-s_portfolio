@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elijah Adeyeye — Frontend Developer &amp; Cybersecurity Analyst</title>
+  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills, an experience timeline, projects and security labs, and contact details, with a CV download. Dark blueprint grid mixed with green terminal panels, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
+  <meta name="description" content="Portfolio of Elijah Adedayo Adeyeye: frontend developer (React, Next.js, TypeScript) and cybersecurity analyst (SOC, vulnerability management, penetration testing) based in Lagos, Nigeria." />
+  <meta property="og:title" content="Elijah Adeyeye — Frontend Developer & Cybersecurity Analyst" />
+  <meta property="og:description" content="I build secure, fast interfaces and defend the systems behind them." />
+  <meta name="theme-color" content="#06101f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2306101f'/%3E%3Cpath d='M20 22 10 32l10 10M44 22l10 10-10 10' stroke='%2353d8fb' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 18 28 46' stroke='%2339ff9c' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- Boot screen -->
+  <div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+  </div>
+
+  <header class="nav">
+    <a href="#top" class="logo" aria-label="Home">
+      <span class="logo-bracket">&lt;</span>EA<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+      <ul id="nav-links">
+        <li><a href="#about"><i>01</i>about</a></li>
+        <li><a href="#skills"><i>02</i>skills</a></li>
+        <li><a href="#experience"><i>03</i>experience</a></li>
+        <li><a href="#work"><i>04</i>work</a></li>
+        <li><a href="#contact"><i>05</i>contact</a></li>
+        <li><a class="btn btn-sm" href="assets/Elijah-Adeyeye-CV.pdf" download>Download CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow mono"><span class="dot"></span> available for roles · Lagos, Nigeria</p>
+        <h1>
+          <span class="hello mono">// hello, I'm</span>
+          <span class="name" data-scramble>Elijah Adedayo</span>
+          <span class="name" data-scramble>Adeyeye</span>
+        </h1>
+        <p class="roles mono">
+          <span class="role-dev">frontend_developer</span>
+          <span class="amp">&amp;&amp;</span>
+          <span class="role-sec">cybersecurity_analyst</span>
+        </p>
+        <p class="tagline">I build fast, accessible interfaces with React and Next.js, and I defend the systems behind them: SOC monitoring, threat detection and vulnerability management. Security-first thinking, from the pixel to the packet.</p>
+        <div class="cta">
+          <a class="btn" href="assets/Elijah-Adeyeye-CV.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            Download CV
+          </a>
+          <a class="btn btn-ghost" href="#work">View my work</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="split-card">
+          <div class="pane pane-dev">
+            <div class="pane-bar"><span></span><span></span><span></span><em>Hero.tsx</em></div>
+            <pre class="code"><code id="code-type"></code></pre>
+            <div class="dims"><span>1440</span></div>
+          </div>
+          <div class="pane pane-sec">
+            <div class="pane-bar"><span></span><span></span><span></span><em>soc@wazuh:~</em></div>
+            <pre class="term"><code id="term-type"></code></pre>
+          </div>
+          <div class="crosshair c1"></div>
+          <div class="crosshair c2"></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b data-count="3">0</b><span>+ yrs frontend</span></div>
+          <div class="stat"><b data-count="6">0</b><span>live projects</span></div>
+          <div class="stat"><b data-count="7">0</b><span>+ yrs in tech</span></div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint mono" aria-label="Scroll to about">scroll <span>↓</span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2 class="section-title"><i class="mono">01.</i> <span data-scramble>whoami</span></h2>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I'm a <strong class="t-sec">cybersecurity analyst</strong> with hands-on experience in Security Operations Center (SOC) work, vulnerability management, penetration testing and Governance, Risk &amp; Compliance (GRC). I triage SIEM alerts, analyse logs and phishing attempts, and document incidents clearly.</p>
+          <p>I'm also a <strong class="t-dev">frontend developer</strong> with over 3 years of experience building responsive, scalable, user-focused web applications with React.js, Next.js, TypeScript and modern JavaScript.</p>
+          <p>Before both, I spent nearly two years in IT support, troubleshooting hardware, software and networks. That taught me to be patient and to explain technical problems in plain language. I bring software engineering best practice and security-first thinking together to solve real business problems.</p>
+        </div>
+        <aside class="spec-sheet reveal" aria-label="Quick facts">
+          <div class="spec-head mono">SPEC SHEET <span>REV 2026.12</span></div>
+          <dl>
+            <div><dt>Name</dt><dd>Elijah Adedayo Adeyeye</dd></div>
+            <div><dt>Based in</dt><dd>Lagos State, Nigeria</dd></div>
+            <div><dt>Focus</dt><dd>SOC · VM · PenTest · GRC</dd></div>
+            <div><dt>Stack</dt><dd>React · Next.js · TypeScript</dd></div>
+            <div><dt>Education</dt><dd>B.Sc. Microbiology, Bowen University</dd></div>
+            <div><dt>Status</dt><dd class="t-sec">● open to opportunities</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2 class="section-title"><i class="mono">02.</i> <span data-scramble>skill_matrix</span></h2>
+
+      <div class="mode-switch mono" role="tablist" aria-label="Skill set">
+        <button role="tab" aria-selected="true" data-mode="both">all</button>
+        <button role="tab" aria-selected="false" data-mode="dev">./frontend</button>
+        <button role="tab" aria-selected="false" data-mode="sec">./security</button>
+        <span class="mode-indicator"></span>
+      </div>
+
+      <div class="skills-grid" data-active="both">
+        <article class="skill-panel dev reveal" data-group="dev">
+          <header>
+            <span class="tag mono">FIG. A</span>
+            <h3>Frontend Development</h3>
+            <p class="mono">building the surface</p>
+          </header>
+          <ul class="chips">
+            <li>React.js</li><li>Next.js</li><li>TypeScript</li><li>JavaScript (ES6+)</li>
+            <li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>Redux Toolkit</li>
+            <li>REST API Integration</li><li>Responsive Web Design</li><li>SEO</li>
+          </ul>
+          <h4 class="mono">tooling</h4>
+          <ul class="chips small">
+            <li>Git</li><li>GitHub</li><li>VS Code</li><li>Agile (Scrum)</li><li>Chart.js</li><li>Flutterwave</li>
+          </ul>
+        </article>
+
+        <article class="skill-panel sec reveal" data-group="sec">
+          <header>
+            <span class="tag mono">$ ls ./sec</span>
+            <h3>Cybersecurity &amp; SecOps</h3>
+            <p class="mono">defending the core</p>
+          </header>
+          <ul class="chips">
+            <li>SOC Operations</li><li>Network Security</li><li>Threat Detection &amp; Analysis</li>
+            <li>Vulnerability Management</li><li>IDS / IPS</li><li>Incident Response</li>
+            <li>Penetration Testing</li><li>Threat Intelligence</li><li>GRC</li>
+          </ul>
+          <h4 class="mono">arsenal</h4>
+          <div class="tool-table mono">
+            <div><span>SIEM</span><em>Wazuh, Splunk</em></div>
+            <div><span>EDR</span><em>Microsoft Defender</em></div>
+            <div><span>Network</span><em>Wireshark, Suricata</em></div>
+            <div><span>Recon</span><em>Nmap, Shodan.io</em></div>
+            <div><span>Vuln</span><em>Nessus, Burp Suite</em></div>
+            <div><span>Intel</span><em>VirusTotal, DNSDumpster, URLScan, DomainTools</em></div>
+            <div><span>OS</span><em>Kali Linux, Ubuntu, Windows</em></div>
+          </div>
+        </article>
+
+        <article class="skill-panel ops reveal" data-group="both">
+          <header>
+            <span class="tag mono">SUPPORT</span>
+            <h3>IT Support &amp; Professional</h3>
+          </header>
+          <ul class="chips small">
+            <li>Hardware / software / OS troubleshooting</li><li>Windows install &amp; config</li>
+            <li>Wi-Fi, router, LAN, IP/DNS diagnostics</li><li>Help desk &amp; remote support</li>
+            <li>User account &amp; access management</li><li>Security hygiene</li>
+          </ul>
+          <ul class="chips small soft">
+            <li>Problem solving</li><li>Analytical thinking</li><li>Communication</li><li>Team collaboration</li>
+            <li>Leadership</li><li>Adaptability</li><li>Time management</li><li>Attention to detail</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <h2 class="section-title"><i class="mono">03.</i> <span data-scramble>git log --experience</span></h2>
+
+      <ol class="timeline">
+        <li class="t-item sec reveal">
+          <div class="t-node"></div>
+          <div class="t-meta mono"><span class="t-date">Feb 2026 – Aug 2026</span><span class="t-kind">security</span></div>
+          <div class="t-card">
+            <h3>Junior SOC Analyst Trainee</h3>
+            <p class="t-org mono">TS Academy · Remote · Internship</p>
+            <ul>
+              <li>Monitored and configured Wazuh SIEM for log collection, file integrity monitoring and active-response automation.</li>
+              <li>Set up Suricata IDS on Ubuntu to monitor network traffic and detect threats in real time.</li>
+              <li>Integrated VirusTotal threat intelligence into SIEM workflows to automate detection and removal of malicious files.</li>
+              <li>Ran vulnerability scans with Nessus and network discovery with Nmap; analysed packet captures in Wireshark.</li>
+              <li>Designed and configured a LAN in Cisco Packet Tracer; applied the CIA Triad and Least Privilege to review system configurations and access controls.</li>
+            </ul>
+            <p class="t-tech mono">Kali Linux · Ubuntu · Wazuh · Suricata · Wireshark · Nessus · Nmap · VirusTotal · DomainTools</p>
+          </div>
+        </li>
+
+        <li class="t-item dev reveal">
+          <div class="t-node"></div>
+          <div class="t-meta mono"><span class="t-date">Jun 2024 – Mar 2025</span><span class="t-kind">frontend</span></div>
+          <div class="t-card">
+            <h3>Frontend Web Developer</h3>
+            <p class="t-org mono">Rentree · Remote · Contract</p>
+            <ul>
+              <li>Turned high-fidelity designs into responsive React apps with UX/UI designers, keeping design consistent across devices.</li>
+              <li>Introduced Redux Toolkit for centralised state, improving scalability and cutting repetitive code.</li>
+              <li>Applied SEO best practice with semantic HTML and performance-focused development to raise search visibility.</li>
+              <li>Fixed frontend defects through systematic debugging and testing for a more stable experience.</li>
+            </ul>
+            <p class="t-tech mono">React.js · Redux Toolkit · JavaScript · HTML5 · CSS3 · SEO</p>
+          </div>
+        </li>
+
+        <li class="t-item dev reveal">
+          <div class="t-node"></div>
+          <div class="t-meta mono"><span class="t-date">May 2023 – Jan 2024</span><span class="t-kind">frontend</span></div>
+          <div class="t-card">
+            <h3>Frontend Web Developer</h3>
+            <p class="t-org mono">AremxyPlug · Remote · Fintech &amp; Telecoms</p>
+            <ul>
+              <li>Built responsive fintech interfaces in React with a focus on accessibility and user experience.</li>
+              <li>Designed intuitive UIs aligned with performance and accessibility standards.</li>
+              <li>Worked with cross-functional teams to ship on schedule; optimised layouts for desktop, tablet and mobile.</li>
+            </ul>
+            <p class="t-tech mono">React.js · JavaScript · HTML5 · CSS3 · Responsive Design</p>
+          </div>
+        </li>
+
+        <li class="t-item dev reveal">
+          <div class="t-node"></div>
+          <div class="t-meta mono"><span class="t-date">Nov 2020 – May 2023</span><span class="t-kind">software</span></div>
+          <div class="t-card">
+            <h3>Software Developer</h3>
+            <p class="t-org mono">ITSkillsCenter · Lagos, Nigeria</p>
+            <ul>
+              <li>Designed modern graphical interfaces to improve engagement across platforms.</li>
+              <li>Built reusable, scalable components and responsive apps for desktop and mobile.</li>
+              <li>Modernised legacy codebases for better performance and maintainability.</li>
+            </ul>
+            <p class="t-tech mono">React.js · JavaScript · HTML5 · CSS3 · Git</p>
+          </div>
+        </li>
+
+        <li class="t-item ops reveal">
+          <div class="t-node"></div>
+          <div class="t-meta mono"><span class="t-date">Feb 2019 – Nov 2020</span><span class="t-kind">it support</span></div>
+          <div class="t-card">
+            <h3>IT Support Engineer</h3>
+            <p class="t-org mono">Future Builders Academy · Lagos, Nigeria</p>
+            <ul>
+              <li>Installed operating systems, business apps and management tools for a secure, reliable environment.</li>
+              <li>Ran proactive maintenance to improve performance and reduce disruption.</li>
+              <li>Diagnosed hardware, software and network issues and resolved user requests quickly.</li>
+            </ul>
+            <p class="t-tech mono">Windows · iOS · Network Troubleshooting · System Administration</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="edu-row">
+        <div class="edu reveal">
+          <span class="tag mono">EDUCATION</span>
+          <h3>B.Sc. Microbiology</h3>
+          <p class="mono">Bowen University, Iwo, Osun State · 2014 – 2018</p>
+        </div>
+        <div class="edu reveal">
+          <span class="tag mono sec-tag">TRAINING</span>
+          <h3>Cybersecurity Training</h3>
+          <ul class="mono training">
+            <li>Foundations of Cybersecurity &amp; Computing</li>
+            <li>Networking &amp; Threat Fundamentals</li>
+            <li>Defensive Security Ops (SOC &amp; IR)</li>
+            <li>Offensive Security &amp; Vulnerability Mgmt</li>
+            <li>Governance, Risk &amp; Compliance</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <h2 class="section-title"><i class="mono">04.</i> <span data-scramble>./work --all</span></h2>
+
+      <div class="filter mono" role="group" aria-label="Filter work">
+        <button class="active" data-filter="all">all</button>
+        <button data-filter="dev">frontend</button>
+        <button data-filter="sec">security</button>
+      </div>
+
+      <div class="work-grid">
+        <!-- Frontend projects -->
+        <article class="project dev reveal" data-type="dev">
+          <div class="p-top"><span class="p-id mono">PRJ-01</span><span class="p-kind mono">frontend</span></div>
+          <h3>FinFlow</h3>
+          <p class="p-sub">Personal finance analytics platform</p>
+          <p>Upload raw banking CSVs and get interactive dashboards that turn spending into clear insights.</p>
+          <ul class="p-tags mono"><li>React.js</li><li>Chart.js</li><li>CSV parsing</li></ul>
+          <a class="p-link" href="https://fin-flow-sepia-rho.vercel.app/" target="_blank" rel="noopener">live demo ↗</a>
+        </article>
+
+        <article class="project dev reveal" data-type="dev">
+          <div class="p-top"><span class="p-id mono">PRJ-02</span><span class="p-kind mono">frontend</span></div>
+          <h3>D-Gadgets Store</h3>
+          <p class="p-sub">E-commerce storefront</p>
+          <p>Gadget store with a working cart and Flutterwave checkout for secure online payments.</p>
+          <ul class="p-tags mono"><li>JavaScript</li><li>Tailwind CSS</li><li>Flutterwave</li></ul>
+          <a class="p-link" href="https://d-gadgets-store.netlify.app/" target="_blank" rel="noopener">live demo ↗</a>
+        </article>
+
+        <article class="project dev reveal" data-type="dev">
+          <div class="p-top"><span class="p-id mono">PRJ-03</span><span class="p-kind mono">frontend</span></div>
+          <h3>Sotab Real Estate</h3>
+          <p class="p-sub">Corporate website</p>
+          <p>Responsive company site with modern UI components that present services professionally.</p>
+          <ul class="p-tags mono"><li>React.js</li><li>Tailwind CSS</li></ul>
+          <a class="p-link" href="https://www.sotabrealestate.com/" target="_blank" rel="noopener">live site ↗</a>
+        </article>
+
+        <article class="project dev reveal" data-type="dev">
+          <div class="p-top"><span class="p-id mono">PRJ-04</span><span class="p-kind mono">frontend</span></div>
+          <h3>Gaily Maids</h3>
+          <p class="p-sub">Business &amp; booking website</p>
+          <p>Cleaning-service site that boosts online visibility and makes customer bookings simple.</p>
+          <ul class="p-tags mono"><li>React.js</li><li>Responsive</li></ul>
+          <a class="p-link" href="https://www.gailymaids.com" target="_blank" rel="noopener">live site ↗</a>
+        </article>
+
+        <article class="project dev reveal" data-type="dev">
+          <div class="p-top"><span class="p-id mono">PRJ-05</span><span class="p-kind mono">frontend</span></div>
+          <h3>Esther Adetoun Adeyeye</h3>
+          <p class="p-sub">Personal website</p>
+          <p>Clean, accessible personal site built to grow an online presence and audience.</p>
+          <ul class="p-tags mono"><li>Next.js</li><li>React.js</li></ul>
+          <a class="p-link" href="https://estheradetounadeyeye.com" target="_blank" rel="noopener">live site ↗</a>
+        </article>
+
+        <article class="project dev reveal" data-type="dev">
+          <div class="p-top"><span class="p-id mono">PRJ-06</span><span class="p-kind mono">frontend</span></div>
+          <h3>Multi Enterprise</h3>
+          <p class="p-sub">Business services platform</p>
+          <p>Scalable platform built from reusable UI components to speed up feature work.</p>
+          <ul class="p-tags mono"><li>React.js</li><li>Tailwind CSS</li></ul>
+          <a class="p-link" href="https://multi-enterprise.vercel.app/" target="_blank" rel="noopener">live demo ↗</a>
+        </article>
+
+        <!-- Security labs (from TS Academy work) -->
+        <article class="project sec reveal" data-type="sec">
+          <div class="p-top"><span class="p-id mono">LAB-01</span><span class="p-kind mono">security</span></div>
+          <h3>SIEM with Automated Response</h3>
+          <p class="p-sub">Wazuh · file integrity · VirusTotal</p>
+          <p>Configured Wazuh for log collection and file integrity monitoring, then wired in VirusTotal so malicious files are detected and removed automatically.</p>
+          <ul class="p-tags mono"><li>Wazuh</li><li>VirusTotal API</li><li>Active response</li></ul>
+          <span class="p-link muted">write-up coming soon</span>
+        </article>
+
+        <article class="project sec reveal" data-type="sec">
+          <div class="p-top"><span class="p-id mono">LAB-02</span><span class="p-kind mono">security</span></div>
+          <h3>Network Intrusion Detection</h3>
+          <p class="p-sub">Suricata on Ubuntu</p>
+          <p>Deployed Suricata IDS to watch network traffic and raise real-time alerts, validated with Wireshark packet analysis.</p>
+          <ul class="p-tags mono"><li>Suricata</li><li>Wireshark</li><li>Ubuntu</li></ul>
+          <span class="p-link muted">write-up coming soon</span>
+        </article>
+
+        <article class="project sec reveal" data-type="sec">
+          <div class="p-top"><span class="p-id mono">LAB-03</span><span class="p-kind mono">security</span></div>
+          <h3>Vulnerability Assessment</h3>
+          <p class="p-sub">Nmap discovery · Nessus scanning</p>
+          <p>Mapped hosts and services with Nmap, scanned for vulnerabilities with Nessus, and reviewed findings against the CIA Triad and Least Privilege.</p>
+          <ul class="p-tags mono"><li>Nmap</li><li>Nessus</li><li>Kali Linux</li></ul>
+          <span class="p-link muted">write-up coming soon</span>
+        </article>
+
+        <article class="project sec reveal" data-type="sec">
+          <div class="p-top"><span class="p-id mono">LAB-04</span><span class="p-kind mono">security</span></div>
+          <h3>LAN Design &amp; Configuration</h3>
+          <p class="p-sub">Cisco Packet Tracer</p>
+          <p>Designed and configured a small local area network, applying OSI, TCP/UDP, DNS and NAT fundamentals.</p>
+          <ul class="p-tags mono"><li>Cisco Packet Tracer</li><li>Networking</li></ul>
+          <span class="p-link muted">write-up coming soon</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title"><i class="mono">05.</i> <span data-scramble>ping --contact</span></h2>
+      <div class="contact-card reveal">
+        <div class="term-head mono"><span></span><span></span><span></span> secure_channel.sh</div>
+        <div class="contact-body">
+          <p class="mono prompt">$ ./connect --with elijah</p>
+          <p class="big">Have a role, a project or a security problem? Let's talk.</p>
+          <div class="contact-links">
+            <a class="c-link" href="mailto:dedayo16@gmail.com">
+              <span class="mono">email</span><b>dedayo16@gmail.com</b>
+            </a>
+            <!-- TODO: replace with Dayo's real LinkedIn URL (the CV's LinkedIn link has no address) -->
+            <a class="c-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" data-placeholder="linkedin">
+              <span class="mono">linkedin</span><b>LinkedIn profile</b>
+            </a>
+            <!-- GUESS: GitHub username taken from the account used for this project; confirm -->
+            <a class="c-link" href="https://github.com/dedayorr" target="_blank" rel="noopener">
+              <span class="mono">github</span><b>github.com/dedayorr</b>
+            </a>
+          </div>
+          <a class="btn" href="assets/Elijah-Adeyeye-CV.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            Download full CV (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> Elijah Adedayo Adeyeye</span>
+    <span>built with HTML, CSS &amp; vanilla JS · <span class="t-sec">no trackers</span></span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
