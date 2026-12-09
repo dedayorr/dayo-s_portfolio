@@ -371,17 +371,17 @@ sudo systemctl start wazuh-agent</code></pre>
             <ol class="steps">
               <li>
                 <h4>Scope the capture</h4>
-                <p>1,525 packets. The DHCP Discover, Offer, Request and ACK at the start show the phone getting <b class="t-sec">172.16.1.121</b> from the gateway 172.16.1.1 (Netgear). Its MAC, f2:9a:83:00:89:7d, is locally administered, which fits Android's MAC randomisation.</p>
+                <p>1,525 packets. The DHCP Discover, Offer, Request and ACK at the start show the phone getting <b class="t-sec">172.16.1.121</b> from the gateway 172.16.1.1 (Netgear).</p>
                 <pre class="mono"><code>ip.addr == 172.16.1.121</code></pre>
               </li>
               <li>
                 <h4>DNS traffic</h4>
-                <p>112 DNS packets. Most are normal Android connectivity checks (connectivitycheck.gstatic.com, ipv4only.arpa). One burst at about 3 seconds stands out: server-status and inverse queries, a wildcard *google.com, mixed-case GOOGLE.COM and very long names, many of them Refused. That pattern looks like DNS probing or a test tool rather than normal browsing.</p>
+                <p>112 DNS packets. Most are normal Android connectivity checks (connectivitycheck.gstatic.com, ipv4only.arpa).</p>
                 <pre class="mono"><code>dns</code></pre>
               </li>
               <li>
                 <h4>HTTP traffic</h4>
-                <p>10 cleartext HTTP packets. The /generate_204 and /gen_204 requests to 172.217.1.131 and .132 are Android's captive-portal check, which is expected. The finding is a plain-text browsing session to <b class="t-sec">104.219.248.175</b>: GET / returned 200 text/html, then /favicon.ico returned 404. The request line and User-Agent are readable straight from the bytes pane.</p>
+                <p>10 cleartext HTTP packets. The /generate_204 and /gen_204 requests to 172.217.1.131 and .132 are Android's captive-portal check, which is expected.</p>
                 <pre class="mono"><code>http</code></pre>
               </li>
               <li>
@@ -391,12 +391,12 @@ sudo systemctl start wazuh-agent</code></pre>
               </li>
               <li>
                 <h4>Threat intel on the external IP</h4>
-                <p>VirusTotal: <b class="t-sec">0 / 92</b> vendors flagged 104.219.248.175. It sits on Namecheap shared hosting (AS22612, US), so there's no known-malicious reputation, but shared hosting means one IP can serve many sites.</p>
+                <p>VirusTotal: <b class="t-sec">0 / 92</b> vendors flagged 104.219.248.175.</p>
               </li>
             </ol>
             <div class="verdict">
               <h4 class="mono">verdict &amp; next steps</h4>
-              <p>No sign of compromise in this capture. The real risk is the <b>unencrypted HTTP session</b>: anyone on the same network could read or tamper with it. The DNS burst is worth flagging for follow-up. Next I would follow the HTTP stream to get the Host header (the actual domain), check that domain in URLScan and VirusTotal Relations, and review Statistics &gt; Conversations for volume outliers.</p>
+              <p>No sign of compromise in this capture. The real risk is the <b>unencrypted HTTP session</b>: anyone on the same network could read or tamper with it. Next I would follow the HTTP stream to get the Host header (the actual domain), check that domain in URLScan and VirusTotal Relations, and review Statistics &gt; Conversations for volume outliers.</p>
             </div>
             <ul class="p-tags mono"><li>Wireshark</li><li>PCAP analysis</li><li>DNS</li><li>HTTP</li><li>TCP</li><li>VirusTotal</li><li>Threat intel</li></ul>
           </div>
