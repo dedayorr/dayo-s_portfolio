@@ -395,8 +395,8 @@ sudo systemctl start wazuh-agent</code></pre>
               </li>
             </ol>
             <div class="verdict">
-              <h4 class="mono">verdict &amp; next steps</h4>
-              <p>No sign of compromise in this capture. The real risk is the <b>unencrypted HTTP session</b>: anyone on the same network could read or tamper with it. Next I would follow the HTTP stream to get the Host header (the actual domain), check that domain in URLScan and VirusTotal Relations, and review Statistics &gt; Conversations for volume outliers.</p>
+              <h4 class="mono">verdict</h4>
+              <p>No sign of compromise in this capture. The real risk is the <b>unencrypted HTTP session</b>: anyone on the same network could read or tamper with it.</p>
             </div>
             <ul class="p-tags mono"><li>Wireshark</li><li>PCAP analysis</li><li>DNS</li><li>HTTP</li><li>TCP</li><li>VirusTotal</li><li>Threat intel</li></ul>
           </div>
