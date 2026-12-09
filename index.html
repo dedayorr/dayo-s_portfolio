@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elijah Adeyeye — Frontend Developer &amp; Cybersecurity Analyst</title>
-  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, featured security labs (Wazuh SIEM setup, Android packet analysis) with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
+  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, featured security labs (Wazuh SIEM setup, Android packet analysis, phishing email analysis) with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
   <meta name="description" content="Portfolio of Elijah Adedayo Adeyeye: frontend developer (React, Next.js, TypeScript) and cybersecurity analyst (SOC, vulnerability management, penetration testing) based in Lagos, Nigeria." />
   <meta property="og:title" content="Elijah Adeyeye — Frontend Developer & Cybersecurity Analyst" />
   <meta property="og:description" content="I build secure, fast interfaces and defend the systems behind them." />
@@ -406,9 +406,51 @@ sudo systemctl start wazuh-agent</code></pre>
           </div>
         </article>
 
+        <!-- Featured security lab: Phishing email analysis -->
+        <article class="project sec feature reveal" data-type="sec">
+          <div class="f-head">
+            <div class="p-top"><span class="p-id mono">LAB-03 · FEATURED</span><span class="p-kind mono">security</span></div>
+            <h3>Dissecting a Fake University Internship Phishing Email</h3>
+            <p class="p-sub">Email header analysis · social engineering · IOC documentation</p>
+            <p>I analysed a real-world phishing email that impersonates Stanford University and offers students a paid remote internship. I examined the sender mismatch, the psychological hooks and what the scam is really after, then documented the IOCs the way a SOC analyst would.</p>
+          </div>
+          <div class="f-media">
+            <div class="f-thumbs one">
+              <button data-full="assets/work/phishing-email.webp" aria-label="Enlarge: phishing email"><img src="assets/work/phishing-email.webp" alt="The phishing email: a fake Stanford remote internship offer asking students to send personal details to a Gmail address" loading="lazy" width="1400" height="1161" /><span class="mono">phishing sample · tap to enlarge</span></button>
+            </div>
+          </div>
+          <div class="f-body">
+            <h4 class="mono f-label">key findings</h4>
+            <ul class="findings">
+              <li><b>Sender mismatch.</b> It's signed "Jure Leskovec, Stanford University", but it was sent by "Rostyslav Kaliuzhnyi" from <code>8451468u@sp4sulejowek.pl</code>, an unrelated Polish domain and not stanford.edu.</li>
+              <li><b>Off-domain reply channel.</b> Applicants are told to email <code>jureleskovec032@gmail.com</code>, a free webmail account posing as a real Stanford professor.</li>
+              <li><b>Too-good-to-be-true lure.</b> $350 a week paid weekly, fully remote, no experience needed, open to all majors.</li>
+              <li><b>Urgency and scarcity.</b> "Positions are limited" and "rolling basis, early applications encouraged" push quick replies without checking.</li>
+              <li><b>Red-flag details.</b> A generic greeting ("Dear Stanford Students"), a vague "Department of Science and Engineering" and "architecture" research that doesn't fit it.</li>
+              <li><b>Real goal: data harvesting.</b> It asks for full name, year, department, alternate email and phone number. That's the first step of a typical fake-job scam.</li>
+            </ul>
+            <h4 class="mono f-label">indicators of compromise</h4>
+            <div class="ioc mono" role="table" aria-label="Indicators of compromise">
+              <div role="row"><span role="cell">sender</span><em role="cell">8451468u@sp4sulejowek.pl</em></div>
+              <div role="row"><span role="cell">sender domain</span><em role="cell">sp4sulejowek.pl</em></div>
+              <div role="row"><span role="cell">reply-to target</span><em role="cell">jureleskovec032@gmail.com</em></div>
+              <div role="row"><span role="cell">display name</span><em role="cell">Rostyslav Kaliuzhnyi</em></div>
+              <div role="row"><span role="cell">impersonates</span><em role="cell">Jure Leskovec / Stanford University</em></div>
+              <div role="row"><span role="cell">subject</span><em role="cell">Remote Internship Opportunity – Open to All Departments</em></div>
+              <div role="row"><span role="cell">sent</span><em role="cell">1 Oct 2025, 6:28:45 PM PDT</em></div>
+              <div role="row"><span role="cell">technique</span><em role="cell">Employment scam · PII harvesting (MITRE T1566 Phishing)</em></div>
+            </div>
+            <div class="verdict">
+              <h4 class="mono">verdict</h4>
+              <p><b>Malicious: phishing / employment scam.</b> The sender domain, reply address and signature don't match, and the email exists to collect students' personal details.</p>
+            </div>
+            <ul class="p-tags mono"><li>Phishing analysis</li><li>Email headers</li><li>Social engineering</li><li>IOCs</li><li>SOC</li></ul>
+          </div>
+        </article>
+
         <!-- Security labs (from TS Academy work) -->
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-03</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-04</span><span class="p-kind mono">security</span></div>
           <h3>SIEM with Automated Response</h3>
           <p class="p-sub">Wazuh · file integrity · VirusTotal</p>
           <p>Configured Wazuh for log collection and file integrity monitoring, then wired in VirusTotal so malicious files are detected and removed automatically.</p>
@@ -417,7 +459,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-04</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-05</span><span class="p-kind mono">security</span></div>
           <h3>Network Intrusion Detection</h3>
           <p class="p-sub">Suricata on Ubuntu</p>
           <p>Deployed Suricata IDS to watch network traffic and raise real-time alerts, validated with Wireshark packet analysis.</p>
@@ -426,7 +468,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-05</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-06</span><span class="p-kind mono">security</span></div>
           <h3>Vulnerability Assessment</h3>
           <p class="p-sub">Nmap discovery · Nessus scanning</p>
           <p>Mapped hosts and services with Nmap, scanned for vulnerabilities with Nessus, and reviewed findings against the CIA Triad and Least Privilege.</p>
@@ -435,7 +477,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-06</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-07</span><span class="p-kind mono">security</span></div>
           <h3>LAN Design &amp; Configuration</h3>
           <p class="p-sub">Cisco Packet Tracer</p>
           <p>Designed and configured a small local area network, applying OSI, TCP/UDP, DNS and NAT fundamentals.</p>

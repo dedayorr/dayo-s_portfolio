@@ -457,3 +457,22 @@ h1 { margin: 22px 0 18px; line-height: 1.02; }
 .f-media { padding-top: 16px !important; }
 .f-body { padding-top: 18px; }
 @media (max-width: 640px) { .f-head { padding: 18px 16px 2px; } }
+
+/* ---- Phishing card ---- */
+.f-thumbs.one { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.f-thumbs.one button { aspect-ratio: auto; max-height: 520px; }
+.f-thumbs.one img { object-fit: cover; object-position: top center; }
+.f-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sec); font-weight: 500; margin-top: 4px; }
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin-bottom: 8px; }
+.findings li { position: relative; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.findings li::before { content: "▸"; position: absolute; left: 0; color: var(--sec); }
+.findings b { color: var(--text); font-weight: 600; }
+.findings code, .ioc em { overflow-wrap: anywhere; }
+.findings code { font-family: var(--mono); font-size: 12.5px; color: var(--sec); }
+.ioc { font-size: 12.5px; border: 1px solid rgba(255,179,138,.25); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+.ioc div { display: grid; grid-template-columns: 140px minmax(0, 1fr); border-bottom: 1px solid rgba(255,179,138,.12); }
+.ioc div:last-child { border-bottom: 0; }
+.ioc span { padding: 8px 12px; color: var(--sec); background: rgba(255,179,138,.06); }
+.ioc em { padding: 8px 12px; font-style: normal; color: var(--text); }
+@media (max-width: 760px) { .findings { grid-template-columns: minmax(0, 1fr); } .ioc div { grid-template-columns: 110px minmax(0, 1fr); } }
+@media (max-width: 640px) { .f-thumbs.one { padding-right: 16px; } .f-thumbs.one button { flex: 0 0 100%; } }
