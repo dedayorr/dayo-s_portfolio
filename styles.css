@@ -451,3 +451,9 @@ h1 { margin: 22px 0 18px; line-height: 1.02; }
 .verdict { margin-top: 6px; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(255,179,138,.35); background: rgba(255,179,138,.06); }
 .verdict h4 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sec); margin-bottom: 6px; font-weight: 500; }
 .verdict p { color: var(--text); font-size: 14px; max-width: 90ch; }
+.f-head { padding: 24px 26px 4px; display: flex; flex-direction: column; gap: 8px; }
+.f-head > p:not(.p-sub) { color: var(--muted); font-size: 14.5px; max-width: 80ch; }
+.f-head a { color: var(--sec); border-bottom: 1px dashed currentColor; }
+.f-media { padding-top: 16px !important; }
+.f-body { padding-top: 18px; }
+@media (max-width: 640px) { .f-head { padding: 18px 16px 2px; } }
