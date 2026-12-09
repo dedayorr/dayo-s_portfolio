@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elijah Adeyeye — Frontend Developer &amp; Cybersecurity Analyst</title>
-  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, featured security labs (Wazuh SIEM setup, Android packet analysis, phishing email analysis) with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
+  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, featured security labs (Wazuh SIEM setup, Android packet analysis, phishing email analysis, rootkit detection) with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
   <meta name="description" content="Portfolio of Elijah Adedayo Adeyeye: frontend developer (React, Next.js, TypeScript) and cybersecurity analyst (SOC, vulnerability management, penetration testing) based in Lagos, Nigeria." />
   <meta property="og:title" content="Elijah Adeyeye — Frontend Developer & Cybersecurity Analyst" />
   <meta property="og:description" content="I build secure, fast interfaces and defend the systems behind them." />
@@ -447,9 +447,63 @@ sudo systemctl start wazuh-agent</code></pre>
           </div>
         </article>
 
+        <!-- Featured security lab: Rootkit detection -->
+        <article class="project sec feature reveal" data-type="sec">
+          <div class="f-head">
+            <div class="p-top"><span class="p-id mono">LAB-04 · FEATURED</span><span class="p-kind mono">security</span></div>
+            <h3>Detecting a Kernel Rootkit with Wazuh</h3>
+            <p class="p-sub">Diamorphine LKM rootkit · process &amp; module hiding · Wazuh rootcheck detection</p>
+            <p>To test whether my SIEM could catch a stealthy threat, I loaded a real loadable-kernel-module rootkit (<a href="https://github.com/m0nad/Diamorphine" target="_blank" rel="noopener">Diamorphine</a>) on my monitored Ubuntu endpoint, used it to hide a module and a process, and confirmed that Wazuh flagged it as a possible kernel-level rootkit.</p>
+          </div>
+          <div class="f-media">
+            <div class="f-thumbs">
+              <button data-full="assets/work/rk-clone.webp" aria-label="Enlarge: Terminal: cloning Diamorphine, running make and insmod, then ps aux listing processes"><img src="assets/work/rk-clone.webp" alt="Terminal: cloning Diamorphine, running make and insmod, then ps aux listing processes" loading="lazy" width="1400" height="800" /><span class="mono">01 · load rootkit</span></button>
+              <button data-full="assets/work/rk-pid.webp" aria-label="Enlarge: ps aux output used to pick PID 1 to act on"><img src="assets/work/rk-pid.webp" alt="ps aux output used to pick PID 1 to act on" loading="lazy" width="1400" height="800" /><span class="mono">02 · pick a PID</span></button>
+              <button data-full="assets/work/rk-unhide.webp" aria-label="Enlarge: kill -63 revealing the hidden diamorphine module in lsmod, then kill -31 hiding rsyslogd"><img src="assets/work/rk-unhide.webp" alt="kill -63 revealing the hidden diamorphine module in lsmod, then kill -31 hiding rsyslogd" loading="lazy" width="1400" height="800" /><span class="mono">03 · unhide</span></button>
+              <button data-full="assets/work/rk-wazuh.webp" aria-label="Enlarge: Wazuh Threat Hunting view showing "Possible kernel level rootkit" (rule 521, level 11) and "Unsigned kernel module was loaded" alerts for agent 007"><img src="assets/work/rk-wazuh.webp" alt="Wazuh Threat Hunting view showing "Possible kernel level rootkit" (rule 521, level 11) and "Unsigned kernel module was loaded" alerts for agent 007" loading="lazy" width="1400" height="800" /><span class="mono">04 · wazuh alert</span></button>
+            </div>
+            <p class="f-hint mono">swipe for more · tap to enlarge</p>
+          </div>
+          <div class="f-body">
+            <ol class="steps">
+              <li>
+                <h4>Build and load the rootkit</h4>
+                <p>On the Ubuntu endpoint, cloned the source, compiled it and inserted the kernel module.</p>
+                <pre class="mono"><code>git clone https://github.com/m0nad/Diamorphine
+cd Diamorphine
+make
+insmod diamorphine.ko</code></pre>
+              </li>
+              <li>
+                <h4>Reveal the hidden module</h4>
+                <p>Diamorphine hides itself, so <code>lsmod</code> shows nothing at first. Signal 63 toggles its visibility, after which the module appears.</p>
+                <pre class="mono"><code>lsmod | grep diamorphine        # nothing
+kill -63 1
+lsmod | grep diamorphine        # diamorphine 16384 0</code></pre>
+              </li>
+              <li>
+                <h4>Hide a running process</h4>
+                <p>Signal 31 hides or unhides any PID. I used it on rsyslogd to make the logging daemon disappear from <code>ps</code>.</p>
+                <pre class="mono"><code>ps auxw | grep rsyslogd | grep -v grep    # visible
+kill -31 721
+ps auxw | grep rsyslogd | grep -v grep    # gone</code></pre>
+              </li>
+              <li>
+                <h4>Detection fires in Wazuh</h4>
+                <p>Wazuh's rootcheck scan flagged the endpoint. The Threat Hunting view shows <b class="t-sec">Possible kernel level rootkit</b> (rule 521, level 11) and <b class="t-sec">Unsigned kernel module was loaded</b> (rule 5132) for agent 007.</p>
+              </li>
+            </ol>
+            <div class="verdict">
+              <h4 class="mono">verdict</h4>
+              <p><b>Detection validated.</b> A kernel rootkit that actively hides itself and other processes was still caught by Wazuh's rootcheck, which shows the value of host-based monitoring against stealthy, in-kernel threats.</p>
+            </div>
+            <ul class="p-tags mono"><li>Wazuh</li><li>Rootkit detection</li><li>Linux kernel</li><li>Rootcheck</li><li>Threat hunting</li></ul>
+          </div>
+        </article>
+
         <!-- Security labs (from TS Academy work) -->
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-04</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-05</span><span class="p-kind mono">security</span></div>
           <h3>SIEM with Automated Response</h3>
           <p class="p-sub">Wazuh · file integrity · VirusTotal</p>
           <p>Configured Wazuh for log collection and file integrity monitoring, then wired in VirusTotal so malicious files are detected and removed automatically.</p>
@@ -458,7 +512,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-05</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-06</span><span class="p-kind mono">security</span></div>
           <h3>Network Intrusion Detection</h3>
           <p class="p-sub">Suricata on Ubuntu</p>
           <p>Deployed Suricata IDS to watch network traffic and raise real-time alerts, validated with Wireshark packet analysis.</p>
@@ -467,7 +521,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-06</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-07</span><span class="p-kind mono">security</span></div>
           <h3>Vulnerability Assessment</h3>
           <p class="p-sub">Nmap discovery · Nessus scanning</p>
           <p>Mapped hosts and services with Nmap, scanned for vulnerabilities with Nessus, and reviewed findings against the CIA Triad and Least Privilege.</p>
@@ -476,7 +530,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-07</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-08</span><span class="p-kind mono">security</span></div>
           <h3>LAN Design &amp; Configuration</h3>
           <p class="p-sub">Cisco Packet Tracer</p>
           <p>Designed and configured a small local area network, applying OSI, TCP/UDP, DNS and NAT fundamentals.</p>
