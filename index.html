@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elijah Adeyeye — Frontend Developer &amp; Cybersecurity Analyst</title>
-  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, a featured Wazuh SIEM lab with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
+  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, featured security labs (Wazuh SIEM setup, Android packet analysis) with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
   <meta name="description" content="Portfolio of Elijah Adedayo Adeyeye: frontend developer (React, Next.js, TypeScript) and cybersecurity analyst (SOC, vulnerability management, penetration testing) based in Lagos, Nigeria." />
   <meta property="og:title" content="Elijah Adeyeye — Frontend Developer & Cybersecurity Analyst" />
   <meta property="og:description" content="I build secure, fast interfaces and defend the systems behind them." />
@@ -350,9 +350,61 @@ sudo systemctl start wazuh-agent</code></pre>
           </div>
         </article>
 
+        <!-- Featured security lab: Android PCAP analysis -->
+        <article class="project sec feature reveal" data-type="sec">
+          <div class="f-media">
+            <div class="f-thumbs six">
+              <button data-full="assets/work/pcap-overview.webp" aria-label="Enlarge: Full capture opened in Wireshark: 1,525 packets starting with the DHCP handshake"><img src="assets/work/pcap-overview.webp" alt="Full capture opened in Wireshark: 1,525 packets starting with the DHCP handshake" loading="lazy" width="1400" height="800" /><span class="mono">01 · capture</span></button>
+              <button data-full="assets/work/pcap-device.webp" aria-label="Enlarge: Display filter ip.addr == 172.16.1.121 isolating the Android device"><img src="assets/work/pcap-device.webp" alt="Display filter ip.addr == 172.16.1.121 isolating the Android device" loading="lazy" width="1400" height="800" /><span class="mono">02 · device</span></button>
+              <button data-full="assets/work/pcap-dns.webp" aria-label="Enlarge: Display filter dns showing 112 DNS packets"><img src="assets/work/pcap-dns.webp" alt="Display filter dns showing 112 DNS packets" loading="lazy" width="1400" height="800" /><span class="mono">03 · dns</span></button>
+              <button data-full="assets/work/pcap-http.webp" aria-label="Enlarge: Display filter http showing 10 cleartext HTTP packets, with the request readable in the bytes pane"><img src="assets/work/pcap-http.webp" alt="Display filter http showing 10 cleartext HTTP packets, with the request readable in the bytes pane" loading="lazy" width="1400" height="800" /><span class="mono">04 · http</span></button>
+              <button data-full="assets/work/pcap-syn.webp" aria-label="Enlarge: Display filter for TCP SYN packets showing 15 outbound connection attempts"><img src="assets/work/pcap-syn.webp" alt="Display filter for TCP SYN packets showing 15 outbound connection attempts" loading="lazy" width="1400" height="800" /><span class="mono">05 · tcp syn</span></button>
+              <button data-full="assets/work/pcap-virustotal.webp" aria-label="Enlarge: VirusTotal report for 104.219.248.175: 0 of 92 vendors flagged it, Namecheap AS22612, US"><img src="assets/work/pcap-virustotal.webp" alt="VirusTotal report for 104.219.248.175: 0 of 92 vendors flagged it, Namecheap AS22612, US" loading="lazy" width="1400" height="800" /><span class="mono">06 · virustotal</span></button>
+            </div>
+            <p class="f-hint mono">swipe for more · tap to enlarge</p>
+          </div>
+          <div class="f-body">
+            <div class="p-top"><span class="p-id mono">LAB-02 · FEATURED</span><span class="p-kind mono">security</span></div>
+            <h3>Investigating an Android Phone's Network Traffic</h3>
+            <p class="p-sub">Wireshark packet analysis · DNS, HTTP &amp; TCP triage · VirusTotal enrichment</p>
+            <p>I analysed a real packet capture from an Android device, filtered it down to the traffic that mattered, found an unencrypted HTTP connection to an unfamiliar external IP and checked it against threat intelligence. Practice capture from the <a href="https://www.malware-traffic-analysis.net/" target="_blank" rel="noopener">Malware-Traffic-Analysis.net</a> 2022 workshop.</p>
+            <ol class="steps">
+              <li>
+                <h4>Scope the capture</h4>
+                <p>1,525 packets. The DHCP Discover, Offer, Request and ACK at the start show the phone getting <b class="t-sec">172.16.1.121</b> from the gateway 172.16.1.1 (Netgear). Its MAC, f2:9a:83:00:89:7d, is locally administered, which fits Android's MAC randomisation.</p>
+                <pre class="mono"><code>ip.addr == 172.16.1.121</code></pre>
+              </li>
+              <li>
+                <h4>DNS traffic</h4>
+                <p>112 DNS packets. Most are normal Android connectivity checks (connectivitycheck.gstatic.com, ipv4only.arpa). One burst at about 3 seconds stands out: server-status and inverse queries, a wildcard *google.com, mixed-case GOOGLE.COM and very long names, many of them Refused. That pattern looks like DNS probing or a test tool rather than normal browsing.</p>
+                <pre class="mono"><code>dns</code></pre>
+              </li>
+              <li>
+                <h4>HTTP traffic</h4>
+                <p>10 cleartext HTTP packets. The /generate_204 and /gen_204 requests to 172.217.1.131 and .132 are Android's captive-portal check, which is expected. The finding is a plain-text browsing session to <b class="t-sec">104.219.248.175</b>: GET / returned 200 text/html, then /favicon.ico returned 404. The request line and User-Agent are readable straight from the bytes pane.</p>
+                <pre class="mono"><code>http</code></pre>
+              </li>
+              <li>
+                <h4>New connections (TCP SYN)</h4>
+                <p>15 outbound connection attempts, mostly to ports 443 and 80. There's also traffic on port 5228, which Google uses for push notifications, and port 5242, which messaging apps commonly use. 31.13.93.32 falls in a Meta (Facebook) address range.</p>
+                <pre class="mono"><code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code></pre>
+              </li>
+              <li>
+                <h4>Threat intel on the external IP</h4>
+                <p>VirusTotal: <b class="t-sec">0 / 92</b> vendors flagged 104.219.248.175. It sits on Namecheap shared hosting (AS22612, US), so there's no known-malicious reputation, but shared hosting means one IP can serve many sites.</p>
+              </li>
+            </ol>
+            <div class="verdict">
+              <h4 class="mono">verdict &amp; next steps</h4>
+              <p>No sign of compromise in this capture. The real risk is the <b>unencrypted HTTP session</b>: anyone on the same network could read or tamper with it. The DNS burst is worth flagging for follow-up. Next I would follow the HTTP stream to get the Host header (the actual domain), check that domain in URLScan and VirusTotal Relations, and review Statistics &gt; Conversations for volume outliers.</p>
+            </div>
+            <ul class="p-tags mono"><li>Wireshark</li><li>PCAP analysis</li><li>DNS</li><li>HTTP</li><li>TCP</li><li>VirusTotal</li><li>Threat intel</li></ul>
+          </div>
+        </article>
+
         <!-- Security labs (from TS Academy work) -->
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-02</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-03</span><span class="p-kind mono">security</span></div>
           <h3>SIEM with Automated Response</h3>
           <p class="p-sub">Wazuh · file integrity · VirusTotal</p>
           <p>Configured Wazuh for log collection and file integrity monitoring, then wired in VirusTotal so malicious files are detected and removed automatically.</p>
@@ -361,7 +413,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-03</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-04</span><span class="p-kind mono">security</span></div>
           <h3>Network Intrusion Detection</h3>
           <p class="p-sub">Suricata on Ubuntu</p>
           <p>Deployed Suricata IDS to watch network traffic and raise real-time alerts, validated with Wireshark packet analysis.</p>
@@ -370,7 +422,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-04</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-05</span><span class="p-kind mono">security</span></div>
           <h3>Vulnerability Assessment</h3>
           <p class="p-sub">Nmap discovery · Nessus scanning</p>
           <p>Mapped hosts and services with Nmap, scanned for vulnerabilities with Nessus, and reviewed findings against the CIA Triad and Least Privilege.</p>
@@ -379,7 +431,7 @@ sudo systemctl start wazuh-agent</code></pre>
         </article>
 
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-05</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-06</span><span class="p-kind mono">security</span></div>
           <h3>LAN Design &amp; Configuration</h3>
           <p class="p-sub">Cisco Packet Tracer</p>
           <p>Designed and configured a small local area network, applying OSI, TCP/UDP, DNS and NAT fundamentals.</p>

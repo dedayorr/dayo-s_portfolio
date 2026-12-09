@@ -445,3 +445,9 @@ h1 { margin: 22px 0 18px; line-height: 1.02; }
 .lb-close { display: block; margin-left: auto; background: none; border: 0; color: var(--text); font-size: 13px; padding: 12px 16px; cursor: pointer; }
 .lb-close:hover { color: var(--sec); }
 
+
+/* ---- Feature card extras ---- */
+.f-body a { color: var(--sec); border-bottom: 1px dashed currentColor; }
+.verdict { margin-top: 6px; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(255,179,138,.35); background: rgba(255,179,138,.06); }
+.verdict h4 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sec); margin-bottom: 6px; font-weight: 500; }
+.verdict p { color: var(--text); font-size: 14px; max-width: 90ch; }
