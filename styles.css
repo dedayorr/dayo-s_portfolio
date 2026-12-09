@@ -1,6 +1,7 @@
 :root {
   /* Palette: Deep Forest Green #124622, Mint, Apricot */
   --bg: #0b3017;
+  --gold: #e0b84c;
   --ice: #eaf7ef;
   --bg-2: #124622;
   --panel: rgba(18, 70, 34, 0.62);
@@ -104,12 +105,12 @@ ul, ol { list-style: none; }
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-weight: 500; font-size: 14px;
   padding: 13px 22px; border-radius: 10px;
-  color: var(--bg); background: var(--dev);
+  color: #1f1a08; background: var(--gold);
   border: 1px solid transparent; position: relative; overflow: hidden;
   transition: transform .25s var(--ease), box-shadow .25s;
   box-shadow: 0 0 0 0 rgba(255,179,138,.0);
 }
-.btn:hover { transform: translateY(-2px); background: #9be9c2; }
+.btn:hover { transform: translateY(-2px); background: #ecc866; }
 .btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
 .btn-ghost:hover { border-color: var(--dev); box-shadow: 0 0 0 4px rgba(127,224,176,.08); }
