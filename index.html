@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elijah Adeyeye — Frontend Developer &amp; Cybersecurity Analyst</title>
-  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, featured security labs (Wazuh SIEM setup, Android packet analysis, phishing email analysis, rootkit detection) with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
+  <meta name="claude:search" content="A personal portfolio website for a frontend developer and cybersecurity analyst. Visitors browse an intro, skills with logos, an experience timeline, featured security labs (Wazuh SIEM setup, Android packet analysis, phishing email analysis, rootkit detection, Suricata IDS alerts in Wazuh) with screenshots, more security labs and frontend projects, and contact details, with a CV download. Deep forest green blueprint grid with mint and apricot terminal panels, a framed portrait, animated network background and typing effects. Similar to a developer portfolio or hacker-style resume site." />
   <meta name="description" content="Portfolio of Elijah Adedayo Adeyeye: frontend developer (React, Next.js, TypeScript) and cybersecurity analyst (SOC, vulnerability management, penetration testing) based in Lagos, Nigeria." />
   <meta property="og:title" content="Elijah Adeyeye — Frontend Developer & Cybersecurity Analyst" />
   <meta property="og:description" content="I build secure, fast interfaces and defend the systems behind them." />
@@ -501,22 +501,71 @@ ps auxw | grep rsyslogd | grep -v grep    # gone</code></pre>
           </div>
         </article>
 
+        <article class="project sec feature reveal" data-type="sec">
+          <div class="f-head">
+            <div class="p-top"><span class="p-id mono">LAB-05 · FEATURED</span><span class="p-kind mono">security</span></div>
+            <h3>Visualizing Suricata IDS Alerts in Wazuh</h3>
+            <p class="p-sub">Suricata IDS on Ubuntu · Emerging Threats ruleset · alerts centralized in Wazuh</p>
+            <p>Suricata is a network IDS/IPS that watches traffic on the wire. I deployed it on my Ubuntu endpoint, loaded and tuned a rule set, and forwarded its alerts into Wazuh. To prove the pipeline end to end, I pinged the Ubuntu host from my Kali box and watched the ICMP alert surface in Wazuh's Threat Hunting view.</p>
+          </div>
+          <div class="f-media">
+            <div class="f-thumbs">
+              <button data-full="assets/work/suricata-install.webp" aria-label="Enlarge: installing Suricata on the Ubuntu VM"><img src="assets/work/suricata-install.webp" alt="Terminal: sudo apt-get install suricata -y on the Ubuntu VM, showing Suricata and its dependencies being installed" loading="lazy" width="1400" height="1284" /><span class="mono">01 · install</span></button>
+              <button data-full="assets/work/suricata-rules.webp" aria-label="Enlarge: downloading and extracting the ruleset"><img src="assets/work/suricata-rules.webp" alt="Terminal: downloading the Emerging Threats ruleset with curl and extracting it with tar, revealing the emerging-*.rules files" loading="lazy" width="1400" height="1496" /><span class="mono">02 · rules</span></button>
+              <button data-full="assets/work/suricata-config.webp" aria-label="Enlarge: editing suricata.yaml"><img src="assets/work/suricata-config.webp" alt="Editing /etc/suricata/suricata.yaml in nano, enabling rule files under the rule-files section" loading="lazy" width="1400" height="1483" /><span class="mono">03 · configure</span></button>
+              <button data-full="assets/work/suricata-errors.webp" aria-label="Enlarge: Suricata startup errors"><img src="assets/work/suricata-errors.webp" alt="Suricata startup errors: invalid-signature and 'No rules loaded' messages from the modbus event rules before the configuration was fixed" loading="lazy" width="1400" height="1407" /><span class="mono">04 · errors</span></button>
+              <button data-full="assets/work/suricata-ping.webp" aria-label="Enlarge: pinging the Ubuntu host from Kali"><img src="assets/work/suricata-ping.webp" alt="Kali terminal running ping -c 3 192.168.64.10 against the Ubuntu host, with Suricata LOCAL ICMP ping alerts visible behind it" loading="lazy" width="1316" height="712" /><span class="mono">05 · ping test</span></button>
+              <button data-full="assets/work/suricata-wazuh.webp" aria-label="Enlarge: Suricata alerts in Wazuh"><img src="assets/work/suricata-wazuh.webp" alt="Wazuh Threat Hunting view listing repeated 'Suricata: Alert - LOCAL ICMP ping detected' events (rule.id 86601, level 3) for agent 007" loading="lazy" width="1500" height="712" /><span class="mono">06 · wazuh alert</span></button>
+            </div>
+            <p class="f-hint mono">swipe for more · tap to enlarge</p>
+          </div>
+          <div class="f-body">
+            <ol class="steps">
+              <li>
+                <h4>Install Suricata</h4>
+                <p>Installed the Suricata IDS engine and its dependencies on the Ubuntu endpoint.</p>
+                <pre class="mono"><code>sudo apt-get install suricata -y</code></pre>
+              </li>
+              <li>
+                <h4>Pull and load a ruleset</h4>
+                <p>Downloaded the open Emerging Threats ruleset, extracted it into Suricata's rules directory, then enabled the rule files in <code>suricata.yaml</code> under the <code>rule-files</code> section.</p>
+                <pre class="mono"><code>curl -LO https://rules.emergingthreats.net/open/suricata-6.0.8/emerging.rules.tar.gz
+sudo tar -xvzf emerging.rules.tar.gz
+sudo nano /etc/suricata/suricata.yaml</code></pre>
+              </li>
+              <li>
+                <h4>Troubleshoot the config</h4>
+                <p>The first run threw signature-parse errors and a <b class="t-sec">No rules loaded</b> warning — the modbus event rules referenced an app-layer protocol that wasn't enabled. I corrected the rule-file and protocol settings so the engine started cleanly and loaded its rules.</p>
+              </li>
+              <li>
+                <h4>Forward alerts into Wazuh</h4>
+                <p>The Wazuh agent on the Ubuntu host (<span class="mono">007</span>) ships Suricata's <code>eve.json</code> output up to the Wazuh manager, so network IDS alerts land in the same SIEM as the host's logs.</p>
+              </li>
+              <li>
+                <h4>Generate traffic from Kali</h4>
+                <p>From a separate Kali machine I pinged the Ubuntu host to put real traffic on the wire for Suricata to inspect.</p>
+                <pre class="mono"><code>ping -c 3 192.168.64.10</code></pre>
+              </li>
+              <li>
+                <h4>Alert surfaces in Wazuh</h4>
+                <p>Suricata raised <b class="t-sec">LOCAL ICMP ping detected</b>, and the event appeared in Wazuh's Threat Hunting view (rule.id 86601, level 3) against agent 007 — closing the loop from packet to dashboard.</p>
+              </li>
+            </ol>
+            <div class="verdict">
+              <h4 class="mono">verdict</h4>
+              <p><b>Pipeline validated.</b> Suricata sensing traffic on the endpoint and Wazuh centralizing and visualizing its alerts gives a working network-IDS-to-SIEM flow, confirmed by a controlled ping from a separate host.</p>
+            </div>
+            <ul class="p-tags mono"><li>Suricata</li><li>Wazuh</li><li>IDS/IPS</li><li>Emerging Threats</li><li>Network monitoring</li><li>Threat hunting</li></ul>
+          </div>
+        </article>
+
         <!-- Security labs (from TS Academy work) -->
         <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-05</span><span class="p-kind mono">security</span></div>
+          <div class="p-top"><span class="p-id mono">LAB-06</span><span class="p-kind mono">security</span></div>
           <h3>SIEM with Automated Response</h3>
           <p class="p-sub">Wazuh · file integrity · VirusTotal</p>
           <p>Configured Wazuh for log collection and file integrity monitoring, then wired in VirusTotal so malicious files are detected and removed automatically.</p>
           <ul class="p-tags mono"><li>Wazuh</li><li>VirusTotal API</li><li>Active response</li></ul>
-          <span class="p-link muted">write-up coming soon</span>
-        </article>
-
-        <article class="project sec reveal" data-type="sec">
-          <div class="p-top"><span class="p-id mono">LAB-06</span><span class="p-kind mono">security</span></div>
-          <h3>Network Intrusion Detection</h3>
-          <p class="p-sub">Suricata on Ubuntu</p>
-          <p>Deployed Suricata IDS to watch network traffic and raise real-time alerts, validated with Wireshark packet analysis.</p>
-          <ul class="p-tags mono"><li>Suricata</li><li>Wireshark</li><li>Ubuntu</li></ul>
           <span class="p-link muted">write-up coming soon</span>
         </article>
 
